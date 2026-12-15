@@ -4,22 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ukali Games</title>
-<meta name="description" content="Ukali Games makes calm, original puzzle games. Makers of Himal Blocks.">
+<meta name="description" content="Ukali Games makes calm, original puzzle games. Makers of Himal Blocks, a block puzzle that climbs a Himalayan trek.">
+<meta property="og:title" content="Ukali Games">
+<meta property="og:description" content="Makers of Himal Blocks, a block puzzle that climbs a Himalayan trek. Coming soon to Google Play.">
+<meta property="og:image" content="https://ukali-games.github.io/himal-blocks/banner.jpg">
+<meta property="og:type" content="website">
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 48px 20px;
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 48px 20px;
          line-height: 1.6; color: #1d2340; background: #faf6ee; }
   h1 { font-size: 2.2em; margin: 0; letter-spacing: -0.01em; }
   .tag { color: #6b7394; margin: 4px 0 40px; }
-  h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7394; margin: 0 0 12px; }
-  .game { display: flex; gap: 20px; align-items: center; padding: 20px; background: #fff; border: 1px solid #e8e0cf;
-          border-radius: 16px; }
-  .game img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
+  h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7394; margin: 48px 0 12px; }
+  h2:first-of-type { margin-top: 0; }
+  .card { background: #fff; border: 1px solid #e8e0cf; border-radius: 16px; overflow: hidden; }
+  .banner { display: block; width: 100%; height: auto; }
+  .game { display: flex; gap: 20px; align-items: flex-start; padding: 20px; }
+  .game img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
   .game h3 { margin: 0; font-size: 1.3em; }
-  .game p { margin: 4px 0 8px; }
-  .soon { color: #6b7394; font-size: 0.9em; }
+  .game p { margin: 4px 0 10px; }
+  .features { margin: 0 0 12px; padding-left: 1.2em; }
+  .features li { margin: 2px 0; }
+  .soon { display: inline-block; background: #e63946; color: #fff; font-weight: 600; font-size: 0.85em;
+          padding: 3px 12px; border-radius: 999px; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 20px; scroll-snap-type: x mandatory; }
+  .shots img { width: 180px; height: 320px; border-radius: 12px; flex: none; scroll-snap-align: start;
+               border: 1px solid #e8e0cf; }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { padding: 14px 0; border-bottom: 1px solid #e8e0cf; }
+  .news li:last-child { border-bottom: 0; }
+  .date { display: block; color: #6b7394; font-size: 0.85em; }
+  .news b { color: #1d2340; }
   a { color: #b4492c; }
   footer { margin-top: 56px; color: #6b7394; font-size: 0.9em; }
-  @media (max-width: 520px) { .game { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 520px) { .game { flex-direction: column; } .shots img { width: 150px; height: 267px; } }
 </style>
 </head>
 <body>
@@ -27,15 +44,45 @@
 <p class="tag">Calm, original puzzle games.</p>
 
 <h2>Games</h2>
-<div class="game">
-  <img src="himal-blocks/icon.png" alt="Himal Blocks icon">
-  <div>
-    <h3>Himal Blocks</h3>
-    <p>A block puzzle that climbs a Himalayan trek: fill rows and columns, collect permit stamps at real checkpoints,
-    and play a relaxing classic mode with no timer.</p>
-    <span class="soon">Coming soon to Google Play</span> &middot; <a href="himal-blocks/privacy/">Privacy policy</a>
+<div class="card">
+  <img class="banner" src="himal-blocks/banner.jpg" width="1024" height="500" alt="Himal Blocks: Trek the Himalayas">
+  <div class="game">
+    <img src="himal-blocks/icon.png" alt="Himal Blocks icon">
+    <div>
+      <h3>Himal Blocks</h3>
+      <p>A block puzzle that climbs a Himalayan trek, starting with the Annapurna Circuit. Fill rows and columns to clear
+      them, and collect a stamp on your trek permit at every stop along the real trail.</p>
+      <ul class="features">
+        <li>Trek mode: real places and heights, new puzzles as you climb higher</li>
+        <li>Ice, stones and more to clear along the way</li>
+        <li>Classic mode: endless and relaxing, no timer, beat your best</li>
+        <li>Daily goals and streaks, and block styles to unlock</li>
+      </ul>
+      <span class="soon">Coming soon to Google Play</span> &nbsp;<a href="himal-blocks/privacy/">Privacy policy</a>
+    </div>
+  </div>
+  <div class="shots" aria-label="Himal Blocks screenshots">
+    <img src="himal-blocks/shots/01.jpg" alt="Trek map along the Annapurna Circuit" loading="lazy">
+    <img src="himal-blocks/shots/02.jpg" alt="Clearing lines and melting ice" loading="lazy">
+    <img src="himal-blocks/shots/03.jpg" alt="Collecting a stamp after a level" loading="lazy">
+    <img src="himal-blocks/shots/04.jpg" alt="The trek permit with real places and heights" loading="lazy">
+    <img src="himal-blocks/shots/05.jpg" alt="Climbing higher to Tilicho Lake" loading="lazy">
+    <img src="himal-blocks/shots/06.jpg" alt="Classic mode" loading="lazy">
+    <img src="himal-blocks/shots/07.jpg" alt="Block styles to unlock" loading="lazy">
+    <img src="himal-blocks/shots/08.jpg" alt="Daily goals and streaks" loading="lazy">
   </div>
 </div>
+
+<h2>Latest updates</h2>
+<ul class="news">
+  <li><span class="date">December 2026</span>
+    <b>Himal Blocks is on its way to Google Play.</b> The game is set up on Google Play and closed testing starts soon.
+    Want to play it early? Email us at <a href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">ukalistudio@gmail.com</a>
+    and we'll add you to the tester list.</li>
+  <li><span class="date">December 2026</span>
+    <b>A new look.</b> Himal Blocks has a new icon: a golden summit piece, flying prayer flags, dropping into place on
+    the dawn sky.</li>
+</ul>
 
 <footer>
   Contact: <a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a>
