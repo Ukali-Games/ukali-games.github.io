@@ -3,126 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ukali Games</title>
-<meta name="description" content="Ukali Games makes calm, original games. Makers of Baghchal, the classic Nepali strategy game, and Himal Blocks, a block puzzle that climbs a Himalayan trek.">
+<title>Ukali Games: Chasing the victory</title>
+<meta name="description" content="Ukali Games makes calm, original games from Nepal. Makers of Baghchal, the classic game of tigers and goats, and Himal Blocks, a block puzzle that climbs a Himalayan trek.">
+<meta name="theme-color" content="#1F2A44">
 <meta property="og:title" content="Ukali Games">
-<meta property="og:description" content="Makers of Baghchal, the classic Nepali game of tigers and goats, and Himal Blocks, a block puzzle that climbs a Himalayan trek. Coming soon to Google Play.">
+<meta property="og:description" content="Calm, original games from Nepal. Baghchal: Tigers and Goats and Himal Blocks.">
 <meta property="og:image" content="https://ukali-games.github.io/baghchal/banner.jpg">
 <meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 48px 20px;
-         line-height: 1.6; color: #1d2340; background: #faf6ee; }
-  h1 { font-size: 2.2em; margin: 0; letter-spacing: -0.01em; }
-  .tag { color: #6b7394; margin: 4px 0 40px; }
-  h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7394; margin: 48px 0 12px; }
-  h2:first-of-type { margin-top: 0; }
-  .card + .card { margin-top: 24px; }
-  .card { background: #fff; border: 1px solid #e8e0cf; border-radius: 16px; overflow: hidden; }
-  .banner { display: block; width: 100%; height: auto; }
-  .game { display: flex; gap: 20px; align-items: flex-start; padding: 20px; }
-  .game img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
-  .game h3 { margin: 0; font-size: 1.3em; }
-  .game p { margin: 4px 0 10px; }
-  .features { margin: 0 0 12px; padding-left: 1.2em; }
-  .features li { margin: 2px 0; }
-  .play { display: inline-block; background: #1d2340; color: #fff; font-weight: 600; font-size: 0.85em;
-          padding: 3px 12px; border-radius: 999px; text-decoration: none; }
-  .soon { display: inline-block; background: #e63946; color: #fff; font-weight: 600; font-size: 0.85em;
-          padding: 3px 12px; border-radius: 999px; }
-  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 20px; scroll-snap-type: x mandatory; }
-  .shots img { width: 180px; height: 320px; border-radius: 12px; flex: none; scroll-snap-align: start;
-               border: 1px solid #e8e0cf; }
-  .news { list-style: none; margin: 0; padding: 0; }
-  .news li { padding: 14px 0; border-bottom: 1px solid #e8e0cf; }
-  .news li:last-child { border-bottom: 0; }
-  .date { display: block; color: #6b7394; font-size: 0.85em; }
-  .news b { color: #1d2340; }
-  a { color: #b4492c; }
-  footer { margin-top: 56px; color: #6b7394; font-size: 0.9em; }
-  @media (max-width: 520px) { .game { flex-direction: column; } .shots img { width: 150px; height: 267px; } }
+  :root { --navy:#1F2A44; --red:#EF3F52; --cream:#FFF8EC; --gold:#F5A21B; --muted:#5b6482; --line:#eadfca; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height:1.6;
+         color:var(--navy); background:var(--cream); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* Hero */
+  .hero { background:var(--navy); color:var(--cream); position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:#2c3a5c;
+     clip-path:polygon(0 70%,12% 40%,22% 62%,36% 22%,48% 58%,60% 30%,74% 66%,86% 38%,100% 60%,100% 100%,0 100%); }
+  .hero .wrap { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-top:56px; padding-bottom:120px; }
+  .hero .logo { width:min(420px,100%); height:auto; display:block; margin-left:-32px; }
+  .hero .tag { margin:18px 0 0; font-style:italic; font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+     font-size:.8rem; color:#c9cfe0; }
+  .hero .lede { margin:22px 0 0; max-width:30ch; font-size:1.15rem; color:#e9e4d6; }
+  .hero .goti { width:min(260px,34vw); height:auto; flex:none; }
+
+  /* Sections */
+  section { padding:56px 0 8px; }
+  h2 { margin:0 0 22px; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+
+  /* Game cards */
+  .game { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-bottom:28px;
+     box-shadow:0 1px 0 rgba(31,42,68,.04), 0 12px 30px -18px rgba(31,42,68,.25); }
+  .game .banner { display:block; width:100%; height:auto; }
+  .game .body { display:flex; gap:22px; padding:26px; align-items:flex-start; }
+  .game .icon { width:84px; height:84px; border-radius:20px; flex:none; box-shadow:0 6px 14px -6px rgba(31,42,68,.4); }
+  .game h3 { margin:0; font-size:1.5rem; line-height:1.2; }
+  .game .what { margin:6px 0 0; color:var(--muted); font-size:.95rem; }
+  .game p { margin:14px 0 0; }
+  .game ul { margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; }
+  .game li { position:relative; padding-left:22px; font-size:.95rem; }
+  .game li::before { content:""; position:absolute; left:0; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--red); }
+  .actions { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .btn { display:inline-block; padding:10px 20px; border-radius:999px; font-weight:700; font-size:.92rem; text-decoration:none;
+     background:var(--red); color:#fff; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 16px -8px rgba(239,63,82,.8); }
+  .btn.ghost { background:transparent; color:var(--navy); border:2px solid var(--navy); padding:8px 18px; }
+  .badge { display:inline-block; padding:5px 14px; border-radius:999px; background:#fff1d6; color:#8a5a00; font-weight:700; font-size:.82rem; }
+  .small { font-size:.85rem; color:var(--muted); }
+  .shots { display:flex; gap:12px; overflow-x:auto; padding:0 26px 26px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+  .shots img { height:300px; width:auto; border-radius:12px; flex:none; scroll-snap-align:start; border:1px solid var(--line); }
+
+  /* About + news */
+  .about { display:flex; gap:20px; align-items:center; }
+  .about img { width:72px; height:auto; flex:none; background:var(--navy); border-radius:50%; padding:10px; }
+  .about p { margin:0; max-width:60ch; }
+  .news { list-style:none; margin:0; padding:0; }
+  .news li { padding:14px 0; border-bottom:1px solid var(--line); }
+  .news li:last-child { border-bottom:0; }
+  .news .date { display:block; font-size:.8rem; color:var(--muted); }
+  .news a { color:#b4492c; }
+
+  footer { margin-top:64px; background:var(--navy); color:#c9cfe0; padding:32px 0; font-size:.9rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  footer a { color:var(--cream); }
+
+  @media (max-width:720px) {
+    .hero .wrap { flex-direction:column; text-align:center; padding-top:28px; padding-bottom:110px; gap:8px; }
+    .hero .lede { margin-left:auto; margin-right:auto; }
+    .hero .goti { width:110px; order:-1; }
+    .hero .logo { margin:0 auto; width:min(320px,88%); }
+    .game .body { flex-direction:column; padding:20px; }
+    .game ul { grid-template-columns:1fr; }
+    .shots { padding:0 20px 20px; } .shots img { height:240px; }
+    .about { flex-direction:column; text-align:center; }
+  }
 </style>
 </head>
 <body>
-<h1>Ukali Games</h1>
-<p class="tag">Calm, original puzzle and strategy games.</p>
 
-<h2>Games</h2>
-<div class="card">
-  <img class="banner" src="baghchal/banner.jpg" width="1024" height="500" alt="Baghchal: Tigers and Goats">
-  <div class="game">
-    <img src="baghchal/icon.png" alt="Baghchal icon">
+<header class="hero">
+  <div class="wrap">
     <div>
-      <h3>Baghchal: Tigers and Goats</h3>
-      <p>The classic strategy game of Nepal, now on your phone and in your browser. Four tigers hunt twenty goats on a
-      5x5 board. Tigers win by jumping and capturing goats; goats win by trapping every tiger so it cannot move.</p>
-      <ul class="features">
-        <li>Play as the tiger or the goats against the computer, from Easy to Master</li>
-        <li>Challenge a friend on one screen, with optional turn timers</li>
-        <li>Five rule modes: Classic, Quick Match, Tiger Frenzy, 3 Tigers and Reinforced</li>
-        <li>Four boards inspired by Nepal: Upper Mustang, Himalayan Chautari, Bhaktapur Durbar and Chitwan Jungle</li>
-        <li>A guided tutorial, saved matches, and it works fully offline</li>
-      </ul>
-      <span class="soon">Coming soon to Google Play</span> &nbsp;<a class="play" href="https://ukaligames.itch.io/baghchal">Play free in your browser</a>
-      &nbsp;<a href="baghchal/privacy/">Privacy policy</a>
+      <img class="logo" src="assets/ukali-logo.svg" alt="Ukali Games" width="619" height="398">
+      <p class="tag">Chasing the victory</p>
+      <p class="lede">Calm, original games from Nepal, made one small studio's way.</p>
     </div>
+    <img class="goti" src="assets/goti.svg" alt="Goti, the Ukali Games mascot, cheering" width="200" height="200">
   </div>
-  <div class="shots" aria-label="Baghchal screenshots">
-    <img src="baghchal/shots/01.jpg" alt="Tigers and goats on the Baghchal board" loading="lazy">
-    <img src="baghchal/shots/02.jpg" alt="Choose your side and difficulty against the AI" loading="lazy">
-    <img src="baghchal/shots/03.jpg" alt="Four boards inspired by Nepal" loading="lazy">
-    <img src="baghchal/shots/04.jpg" alt="The home screen" loading="lazy">
-    <img src="baghchal/shots/05.jpg" alt="Challenge a friend on one screen" loading="lazy">
-    <img src="baghchal/shots/06.jpg" alt="Choose your rules" loading="lazy">
-    <img src="baghchal/shots/07.jpg" alt="A guided tutorial for new players" loading="lazy">
-  </div>
-</div>
+</header>
 
-<div class="card">
-  <img class="banner" src="himal-blocks/banner.jpg" width="1024" height="500" alt="Himal Blocks: Trek the Himalayas">
-  <div class="game">
-    <img src="himal-blocks/icon.png" alt="Himal Blocks icon">
-    <div>
-      <h3>Himal Blocks</h3>
-      <p>A block puzzle that climbs a Himalayan trek, starting with the Annapurna Circuit. Fill rows and columns to clear
-      them, and collect a stamp on your trek permit at every stop along the real trail.</p>
-      <ul class="features">
-        <li>Trek mode: real places and heights, new puzzles as you climb higher</li>
-        <li>Ice, stones and more to clear along the way</li>
-        <li>Classic mode: endless and relaxing, no timer, beat your best</li>
-        <li>Daily goals and streaks, and block styles to unlock</li>
-      </ul>
-      <span class="soon">Coming soon to Google Play</span> &nbsp;<a href="himal-blocks/privacy/">Privacy policy</a>
+<main class="wrap">
+  <section id="games">
+    <h2>Our games</h2>
+
+    <article class="game" id="baghchal">
+      <img class="banner" src="baghchal/banner.jpg" width="1024" height="500" alt="Baghchal: Tigers and Goats">
+      <div class="body">
+        <img class="icon" src="baghchal/icon.png" alt="" width="84" height="84">
+        <div>
+          <h3>Baghchal: Tigers and Goats</h3>
+          <div class="what">Classic strategy game of Nepal</div>
+          <p>Four tigers hunt twenty goats on a 5x5 board. Tigers win by capturing goats; goats win by trapping every tiger.
+          Easy to learn, hard to master.</p>
+          <ul>
+            <li>Play as the tiger or the goats</li>
+            <li>Four AI levels, Easy to Master</li>
+            <li>Two players on one screen, with timers</li>
+            <li>Five rule modes and four Nepali boards</li>
+            <li>Guided tutorial for new players</li>
+            <li>Works fully offline</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://ukaligames.itch.io/baghchal">Play free in your browser</a>
+            <span class="badge">Google Play: coming soon</span>
+            <a class="small" href="baghchal/privacy/">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="shots" aria-label="Baghchal screenshots">
+        <img src="baghchal/shots/01.jpg" alt="Tigers and goats on the Baghchal board" loading="lazy">
+        <img src="baghchal/shots/02.jpg" alt="Choose your side and difficulty" loading="lazy">
+        <img src="baghchal/shots/03.jpg" alt="Four boards inspired by Nepal" loading="lazy">
+        <img src="baghchal/shots/04.jpg" alt="The home screen" loading="lazy">
+        <img src="baghchal/shots/05.jpg" alt="Challenge a friend on one screen" loading="lazy">
+        <img src="baghchal/shots/06.jpg" alt="Choose your rules" loading="lazy">
+        <img src="baghchal/shots/07.jpg" alt="A guided tutorial" loading="lazy">
+      </div>
+    </article>
+
+    <article class="game" id="himal-blocks">
+      <img class="banner" src="himal-blocks/banner.jpg" width="1024" height="500" alt="Himal Blocks: Trek the Himalayas">
+      <div class="body">
+        <img class="icon" src="himal-blocks/icon.png" alt="" width="84" height="84">
+        <div>
+          <h3>Himal Blocks</h3>
+          <div class="what">Block puzzle up a Himalayan trek</div>
+          <p>Fill rows and columns to clear them, and collect a stamp on your trek permit at every stop along the real trail,
+          starting with the Annapurna Circuit.</p>
+          <ul>
+            <li>Trek mode with real places and heights</li>
+            <li>Ice, stones and more to clear</li>
+            <li>Classic mode: endless, no timer</li>
+            <li>Daily goals, streaks and block styles</li>
+          </ul>
+          <div class="actions">
+            <span class="badge">Google Play: coming soon</span>
+            <a class="btn ghost" href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">Join the early testers</a>
+            <a class="small" href="himal-blocks/privacy/">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="shots" aria-label="Himal Blocks screenshots">
+        <img src="himal-blocks/shots/01.jpg" alt="Trek map along the Annapurna Circuit" loading="lazy">
+        <img src="himal-blocks/shots/02.jpg" alt="Clearing lines and melting ice" loading="lazy">
+        <img src="himal-blocks/shots/03.jpg" alt="Collecting a stamp after a level" loading="lazy">
+        <img src="himal-blocks/shots/04.jpg" alt="The trek permit with real places and heights" loading="lazy">
+        <img src="himal-blocks/shots/05.jpg" alt="Climbing higher to Tilicho Lake" loading="lazy">
+        <img src="himal-blocks/shots/06.jpg" alt="Classic mode" loading="lazy">
+        <img src="himal-blocks/shots/07.jpg" alt="Block styles to unlock" loading="lazy">
+        <img src="himal-blocks/shots/08.jpg" alt="Daily goals and streaks" loading="lazy">
+      </div>
+    </article>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <p><strong>Ukali</strong> means "uphill" in Nepali. We are a small studio in Nepal making games that are easy to pick up,
+      kind to your time and rooted in the place we come from. No pressure, just a good next move.</p>
     </div>
-  </div>
-  <div class="shots" aria-label="Himal Blocks screenshots">
-    <img src="himal-blocks/shots/01.jpg" alt="Trek map along the Annapurna Circuit" loading="lazy">
-    <img src="himal-blocks/shots/02.jpg" alt="Clearing lines and melting ice" loading="lazy">
-    <img src="himal-blocks/shots/03.jpg" alt="Collecting a stamp after a level" loading="lazy">
-    <img src="himal-blocks/shots/04.jpg" alt="The trek permit with real places and heights" loading="lazy">
-    <img src="himal-blocks/shots/05.jpg" alt="Climbing higher to Tilicho Lake" loading="lazy">
-    <img src="himal-blocks/shots/06.jpg" alt="Classic mode" loading="lazy">
-    <img src="himal-blocks/shots/07.jpg" alt="Block styles to unlock" loading="lazy">
-    <img src="himal-blocks/shots/08.jpg" alt="Daily goals and streaks" loading="lazy">
-  </div>
-</div>
+  </section>
 
-<h2>Latest updates</h2>
-<ul class="news">
-  <li><span class="date">December 2026</span>
-    <b>Baghchal is on its way to Google Play.</b> The classic Nepali game of tigers and goats is in closed testing on
-    Google Play, and you can already play it free in your browser on
-    <a href="https://ukaligames.itch.io/baghchal">itch.io</a>.</li>
-  <li><span class="date">December 2026</span>
-    <b>Himal Blocks is on its way to Google Play.</b> The game is set up on Google Play and closed testing starts soon.
-    Want to play it early? Email us at <a href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">ukalistudio@gmail.com</a>
-    and we'll add you to the tester list.</li>
-  <li><span class="date">December 2026</span>
-    <b>A new look.</b> Himal Blocks has a new icon: a golden summit piece, flying prayer flags, dropping into place on
-    the dawn sky.</li>
-</ul>
+  <section id="news">
+    <h2>Latest updates</h2>
+    <ul class="news">
+      <li><span class="date">December 2026</span>
+        <b>Baghchal is on its way to Google Play.</b> It is in closed testing now, and you can already play it free in your
+        browser on <a href="https://ukaligames.itch.io/baghchal">itch.io</a>.</li>
+      <li><span class="date">December 2026</span>
+        <b>Himal Blocks is heading to Google Play.</b> Closed testing starts soon. Want a spot? Email
+        <a href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">ukalistudio@gmail.com</a>.</li>
+      <li><span class="date">December 2026</span>
+        <b>A new look for Himal Blocks.</b> A golden summit piece and prayer flags on a dawn sky.</li>
+    </ul>
+  </section>
+</main>
 
 <footer>
-  Contact: <a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a>
+  <div class="wrap">
+    <span>&copy; 2026 Ukali Games</span>
+    <span>Contact: <a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a></span>
+  </div>
 </footer>
 </body>
 </html>
