@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ukali Games</title>
-<meta name="description" content="Ukali Games makes calm, original puzzle games. Makers of Himal Blocks, a block puzzle that climbs a Himalayan trek.">
+<meta name="description" content="Ukali Games makes calm, original games. Makers of Baghchal, the classic Nepali strategy game, and Himal Blocks, a block puzzle that climbs a Himalayan trek.">
 <meta property="og:title" content="Ukali Games">
-<meta property="og:description" content="Makers of Himal Blocks, a block puzzle that climbs a Himalayan trek. Coming soon to Google Play.">
-<meta property="og:image" content="https://ukali-games.github.io/himal-blocks/banner.jpg">
+<meta property="og:description" content="Makers of Baghchal, the classic Nepali game of tigers and goats, and Himal Blocks, a block puzzle that climbs a Himalayan trek. Coming soon to Google Play.">
+<meta property="og:image" content="https://ukali-games.github.io/baghchal/banner.jpg">
 <meta property="og:type" content="website">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 48px 20px;
@@ -16,6 +16,7 @@
   .tag { color: #6b7394; margin: 4px 0 40px; }
   h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7394; margin: 48px 0 12px; }
   h2:first-of-type { margin-top: 0; }
+  .card + .card { margin-top: 24px; }
   .card { background: #fff; border: 1px solid #e8e0cf; border-radius: 16px; overflow: hidden; }
   .banner { display: block; width: 100%; height: auto; }
   .game { display: flex; gap: 20px; align-items: flex-start; padding: 20px; }
@@ -24,6 +25,8 @@
   .game p { margin: 4px 0 10px; }
   .features { margin: 0 0 12px; padding-left: 1.2em; }
   .features li { margin: 2px 0; }
+  .play { display: inline-block; background: #1d2340; color: #fff; font-weight: 600; font-size: 0.85em;
+          padding: 3px 12px; border-radius: 999px; text-decoration: none; }
   .soon { display: inline-block; background: #e63946; color: #fff; font-weight: 600; font-size: 0.85em;
           padding: 3px 12px; border-radius: 999px; }
   .shots { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 20px; scroll-snap-type: x mandatory; }
@@ -41,9 +44,39 @@
 </head>
 <body>
 <h1>Ukali Games</h1>
-<p class="tag">Calm, original puzzle games.</p>
+<p class="tag">Calm, original puzzle and strategy games.</p>
 
 <h2>Games</h2>
+<div class="card">
+  <img class="banner" src="baghchal/banner.jpg" width="1024" height="500" alt="Baghchal: Tigers and Goats">
+  <div class="game">
+    <img src="baghchal/icon.png" alt="Baghchal icon">
+    <div>
+      <h3>Baghchal: Tigers and Goats</h3>
+      <p>The classic strategy game of Nepal, now on your phone and in your browser. Four tigers hunt twenty goats on a
+      5x5 board. Tigers win by jumping and capturing goats; goats win by trapping every tiger so it cannot move.</p>
+      <ul class="features">
+        <li>Play as the tiger or the goats against the computer, from Easy to Master</li>
+        <li>Challenge a friend on one screen, with optional turn timers</li>
+        <li>Five rule modes: Classic, Quick Match, Tiger Frenzy, 3 Tigers and Reinforced</li>
+        <li>Four boards inspired by Nepal: Upper Mustang, Himalayan Chautari, Bhaktapur Durbar and Chitwan Jungle</li>
+        <li>A guided tutorial, saved matches, and it works fully offline</li>
+      </ul>
+      <span class="soon">Coming soon to Google Play</span> &nbsp;<a class="play" href="https://ukaligames.itch.io/baghchal">Play free in your browser</a>
+      &nbsp;<a href="baghchal/privacy/">Privacy policy</a>
+    </div>
+  </div>
+  <div class="shots" aria-label="Baghchal screenshots">
+    <img src="baghchal/shots/01.jpg" alt="Tigers and goats on the Baghchal board" loading="lazy">
+    <img src="baghchal/shots/02.jpg" alt="Choose your side and difficulty against the AI" loading="lazy">
+    <img src="baghchal/shots/03.jpg" alt="Four boards inspired by Nepal" loading="lazy">
+    <img src="baghchal/shots/04.jpg" alt="The home screen" loading="lazy">
+    <img src="baghchal/shots/05.jpg" alt="Challenge a friend on one screen" loading="lazy">
+    <img src="baghchal/shots/06.jpg" alt="Choose your rules" loading="lazy">
+    <img src="baghchal/shots/07.jpg" alt="A guided tutorial for new players" loading="lazy">
+  </div>
+</div>
+
 <div class="card">
   <img class="banner" src="himal-blocks/banner.jpg" width="1024" height="500" alt="Himal Blocks: Trek the Himalayas">
   <div class="game">
@@ -75,6 +108,10 @@
 
 <h2>Latest updates</h2>
 <ul class="news">
+  <li><span class="date">December 2026</span>
+    <b>Baghchal is on its way to Google Play.</b> The classic Nepali game of tigers and goats is in closed testing on
+    Google Play, and you can already play it free in your browser on
+    <a href="https://ukaligames.itch.io/baghchal">itch.io</a>.</li>
   <li><span class="date">December 2026</span>
     <b>Himal Blocks is on its way to Google Play.</b> The game is set up on Google Play and closed testing starts soon.
     Want to play it early? Email us at <a href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">ukalistudio@gmail.com</a>
