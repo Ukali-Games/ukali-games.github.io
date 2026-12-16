@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ukali Games: Games that climb</title>
+<title>Ukali Games: Small games. Big mountains.</title>
 <meta name="description" content="Ukali Games makes calm, original games from Nepal. Makers of Baghchal, the classic game of tigers and goats, and Himal Blocks, a block puzzle that climbs a Himalayan trek.">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:title" content="Ukali Games">
@@ -14,99 +14,110 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <style>
-  :root { --bg:#0F172A; --panel:#162036; --line:rgba(248,250,252,.12); --text:#F8FAFC; --muted:#CBD5E1; --dim:#94A3B8; --red:#EF4444; }
+  :root { --bg:#0F172A; --panel:#162036; --line:rgba(248,250,252,.13); --text:#F8FAFC; --muted:#DDE4EF; --dim:#A9B6C9; --red:#EF4444; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
          font-family:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
   a { color:inherit; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  a:focus-visible, button:focus-visible, .shots img:focus-visible { outline:3px solid #fff; outline-offset:3px; border-radius:6px; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
 
-  /* Nav */
-  nav { position:sticky; top:0; z-index:10; background:rgba(15,23,42,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
-  nav img { height:40px; width:auto; display:block; margin-left:-6px; }
-  nav ul { list-style:none; display:flex; gap:28px; margin:0; padding:0; font-size:.92rem; font-weight:600; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(15,23,42,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  nav img { height:46px; width:auto; display:block; margin-left:-6px; }
+  nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; font-size:.95rem; font-weight:600; }
   nav ul a { text-decoration:none; color:var(--muted); }
   nav ul a:hover { color:#fff; }
 
-  /* Hero */
   .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line);
-          background:radial-gradient(900px 420px at 78% 40%,rgba(239,68,68,.16),transparent 70%),radial-gradient(700px 400px at 10% 0,rgba(148,163,184,.12),transparent 70%); }
-  .hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px; padding-top:72px; padding-bottom:72px; }
-  .eyebrow { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--red); margin-bottom:18px; }
-  h1 { margin:0; font-size:clamp(2.4rem,5.4vw,4.2rem); line-height:1.04; letter-spacing:-.02em; font-weight:900; }
+          background:radial-gradient(900px 460px at 76% 45%,rgba(239,68,68,.17),transparent 70%),radial-gradient(700px 400px at 8% 0,rgba(148,163,184,.12),transparent 70%); }
+  .hero .wrap { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px; padding-top:56px; padding-bottom:56px; }
+  .eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--red); margin-bottom:16px; }
+  h1 { margin:0; font-size:clamp(2.6rem,5.6vw,4.4rem); line-height:1.03; letter-spacing:-.025em; font-weight:900; }
   h1 em { font-style:normal; color:var(--red); }
-  .sub { margin:22px 0 0; max-width:34em; font-size:1.12rem; color:var(--muted); }
+  .sub { margin:22px 0 0; max-width:30em; font-size:1.2rem; color:var(--muted); }
   .cta { margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-block; padding:13px 24px; border-radius:12px; font-weight:700; font-size:.95rem; text-decoration:none; background:var(--red); color:#fff; transition:transform .15s, box-shadow .15s; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:12px; font-weight:700; font-size:1rem; text-decoration:none; background:var(--red); color:#fff; transition:transform .15s, box-shadow .15s; }
   .btn:hover { transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(239,68,68,.8); }
-  .btn.alt { background:transparent; border:1.5px solid rgba(248,250,252,.35); color:var(--text); padding:11.5px 22.5px; }
+  .btn.alt { background:transparent; border:1.5px solid rgba(248,250,252,.4); color:var(--text); padding:12.5px 24.5px; }
   .btn.alt:hover { border-color:#fff; box-shadow:none; }
-  .phones { position:relative; height:430px; }
-  .phones img { position:absolute; width:190px; height:auto; border-radius:22px; border:1px solid var(--line); box-shadow:0 30px 60px -20px rgba(0,0,0,.7); }
-  .phones .p1 { left:4%; top:46px; transform:rotate(-7deg); }
-  .phones .p2 { left:30%; top:0; z-index:2; width:210px; }
-  .phones .p3 { right:4%; top:54px; transform:rotate(7deg); }
+  .phones { position:relative; height:470px; }
+  .phones img { position:absolute; height:auto; border-radius:24px; border:1px solid var(--line); box-shadow:0 34px 70px -22px rgba(0,0,0,.75); }
+  .phones .p1 { width:210px; left:2%; top:64px; transform:rotate(-7deg); }
+  .phones .p2 { width:250px; left:50%; margin-left:-125px; top:0; z-index:2; }
+  .phones .p3 { width:210px; right:2%; top:70px; transform:rotate(7deg); }
 
-  /* Sections */
-  section { padding:84px 0 0; }
-  .kicker { font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin:0 0 10px; }
-  h2 { margin:0 0 32px; font-size:clamp(1.7rem,3.4vw,2.4rem); letter-spacing:-.01em; line-height:1.15; }
+  section { padding:88px 0 0; }
+  .kicker { font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin:0 0 10px; }
+  h2 { margin:0 0 36px; font-size:clamp(1.8rem,3.4vw,2.5rem); letter-spacing:-.015em; line-height:1.15; }
 
-  .game { background:var(--panel); border:1px solid var(--line); border-radius:24px; overflow:hidden; margin-bottom:28px; }
-  .art { background:#0b1222; }
-  .art img { width:100%; height:auto; display:block; }
-  .info { padding:32px 34px 34px; display:grid; grid-template-columns:1.1fr .9fr; gap:6px 48px; align-items:start; }
-  .info .main { grid-column:1; }
-  .info .side { grid-column:2; }
+  .game { display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:28px; margin-bottom:28px; }
+  .game.flip { grid-template-columns:1fr 1.2fr; }
+  .game.flip .visual { order:2; }
+  .visual { min-width:0; }
+  .visual .banner { width:100%; height:auto; display:block; border-radius:16px; }
+  .shots-label { margin:18px 0 8px; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  .shots { display:flex; gap:10px; overflow-x:auto; padding:2px 0 8px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#3b4a66 transparent;
+           -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
+  .shots img { height:230px; width:auto; border-radius:12px; border:1px solid var(--line); flex:none; scroll-snap-align:start; cursor:zoom-in; transition:transform .15s; }
+  .shots img:hover { transform:translateY(-3px); }
   .head { display:flex; gap:16px; align-items:center; }
-  .head img { width:64px; height:64px; border-radius:15px; flex:none; box-shadow:0 8px 18px -6px rgba(0,0,0,.6); }
-  .head h3 { margin:0; font-size:1.5rem; line-height:1.2; }
+  .head img { width:68px; height:68px; border-radius:16px; flex:none; box-shadow:0 8px 18px -6px rgba(0,0,0,.6); }
+  .head h3 { margin:0; font-size:1.7rem; line-height:1.2; letter-spacing:-.01em; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; padding:0; list-style:none; }
-  .chips li { font-size:.78rem; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 12px; }
-  .info p { margin:16px 0 0; color:var(--muted); }
-  .feat { margin:4px 0 0; padding:0; list-style:none; display:grid; gap:7px; font-size:.95rem; color:var(--text); }
-  .feat li { padding-left:24px; position:relative; }
-  .feat li::before { content:""; position:absolute; left:0; top:.62em; width:12px; height:2px; background:var(--red); transform:rotate(-30deg); }
-  .links { margin-top:24px; grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .tag { font-size:.82rem; font-weight:700; color:var(--dim); border:1px dashed rgba(148,163,184,.5); border-radius:999px; padding:4px 14px; }
-  .links .small { font-size:.85rem; color:var(--dim); }
+  .chips li { font-size:.82rem; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 13px; }
+  .info p { margin:16px 0 0; color:var(--muted); font-size:1.05rem; }
+  .feat { margin:18px 0 0; padding:0; list-style:none; display:grid; gap:9px; font-size:1rem; color:var(--text); }
+  .feat li { padding-left:26px; position:relative; }
+  .feat li::before { content:""; position:absolute; left:0; top:.7em; width:13px; height:2px; background:var(--red); transform:rotate(-30deg); }
+  .links { margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .soon { display:inline-flex; align-items:center; gap:8px; font-size:.9rem; font-weight:600; color:var(--muted); background:#1f2c47; border-radius:999px; padding:8px 16px; }
+  .soon::before { content:""; width:0; height:0; border-left:9px solid var(--dim); border-top:6px solid transparent; border-bottom:6px solid transparent; }
+  .links .small { font-size:.9rem; color:var(--dim); }
 
-  .shots { display:flex; gap:10px; overflow-x:auto; padding:0 0 4px; margin:0 0 28px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#334155 transparent; }
-  .shots img { height:240px; width:auto; border-radius:12px; border:1px solid var(--line); flex:none; scroll-snap-align:start; }
-  .shots-label { font-size:.8rem; color:var(--dim); margin:-12px 0 10px; }
-
-  .about { display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center; padding:34px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,rgba(239,68,68,.1),transparent 60%); }
-  .about svg { width:72px; height:72px; flex:none; }
-  .about p { margin:0; font-size:1.15rem; color:var(--text); max-width:44em; }
+  .about { display:grid; grid-template-columns:auto 1fr; gap:30px; align-items:center; padding:38px; border:1px solid var(--line); border-radius:26px; background:linear-gradient(135deg,rgba(239,68,68,.12),transparent 60%); }
+  .about svg { width:84px; height:84px; flex:none; }
+  .about p { margin:0; font-size:1.25rem; color:var(--text); max-width:42em; }
   .about p span { color:var(--muted); }
+  .about .more { display:block; margin-top:14px; font-size:1rem; color:var(--dim); }
+  .about .more a { color:var(--text); }
 
   .news { list-style:none; margin:0; padding:0; }
-  .news li { display:grid; grid-template-columns:130px 1fr; gap:16px; padding:18px 0; border-top:1px solid var(--line); color:var(--muted); }
+  .news li { display:grid; grid-template-columns:150px 1fr; gap:16px; padding:20px 0; border-top:1px solid var(--line); color:var(--muted); font-size:1.02rem; }
   .news li:last-child { border-bottom:1px solid var(--line); }
-  .news .d { font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); padding-top:3px; }
+  .news .d { font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); padding-top:4px; }
   .news b { color:var(--text); }
-  .news a { color:var(--red); }
+  .news a { color:#ff8a8a; }
 
-  footer { margin-top:96px; border-top:1px solid var(--line); padding:36px 0 44px; }
-  footer .wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
-  footer img { height:46px; width:auto; margin-left:-6px; }
-  footer p { margin:0; font-size:.9rem; color:var(--dim); }
-  footer a { color:var(--muted); }
+  footer { margin-top:100px; border-top:1px solid var(--line); padding:40px 0 48px; }
+  footer .wrap { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start; }
+  footer img { height:52px; width:auto; margin-left:-6px; display:block; }
+  footer .cols { display:flex; flex-wrap:wrap; gap:28px 56px; font-size:.95rem; }
+  footer h4 { margin:0 0 10px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  footer ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  footer a { color:var(--muted); text-decoration:none; }
+  footer a:hover { color:#fff; text-decoration:underline; }
+  footer .copy { grid-column:1 / -1; margin:8px 0 0; font-size:.88rem; color:var(--dim); }
 
-  @media (max-width:860px) {
-    .hero .wrap { grid-template-columns:1fr; padding-top:48px; padding-bottom:48px; }
-    .phones { height:360px; }
-    .phones img { width:150px; } .phones .p2 { width:168px; left:32%; }
-    .info { padding:22px; grid-template-columns:1fr; }
-    .info .main, .info .side { grid-column:1; }
+  dialog { border:0; padding:0; background:transparent; max-width:94vw; max-height:94vh; }
+  dialog::backdrop { background:rgba(5,9,20,.88); }
+  dialog img { display:block; max-width:94vw; max-height:90vh; width:auto; height:auto; border-radius:16px; }
+  dialog button { position:absolute; top:-14px; right:-14px; width:40px; height:40px; border-radius:50%; border:0; background:#fff; color:#0F172A; font-size:1.3rem; font-weight:700; cursor:pointer; }
+
+  @media (max-width:900px) {
+    .hero .wrap { grid-template-columns:1fr; padding-top:40px; padding-bottom:44px; }
+    .phones { height:400px; }
+    .phones .p1, .phones .p3 { width:170px; } .phones .p2 { width:200px; margin-left:-100px; }
+    .game, .game.flip { grid-template-columns:1fr; gap:24px; padding:20px; }
+    .game.flip .visual { order:0; }
     .about { grid-template-columns:1fr; padding:26px; }
     .news li { grid-template-columns:1fr; gap:2px; }
-    nav ul { gap:18px; }
-    section { padding-top:64px; }
+    footer .wrap { grid-template-columns:minmax(0,1fr); } footer .cols { gap:28px 40px; }
+    section { padding-top:68px; }
   }
-  @media (max-width:520px) { nav ul li:nth-child(3) { display:none; } nav img { height:34px; } }
+  @media (max-width:520px) { nav ul li:nth-child(3) { display:none; } nav img { height:38px; } .shots img { height:210px; } .phones { height:340px; } .phones .p1, .phones .p3 { width:140px; } .phones .p2 { width:168px; margin-left:-84px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -126,8 +137,8 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Made in Nepal</span>
-      <h1>Calm games for every <em>climb</em>.</h1>
-      <p class="sub">Ukali Games makes original games that are easy to pick up and rooted in the Himalayas: a classic game of tigers and goats, and a block puzzle up a real trek.</p>
+      <h1>Small games.<br>Big <em>mountains</em>.</h1>
+      <p class="sub">Calm, original games rooted in the Himalayas: the classic Nepali game of tigers and goats, and a block puzzle that climbs a real trek.</p>
       <div class="cta">
         <a class="btn" href="https://ukaligames.itch.io/baghchal">Play Baghchal free</a>
         <a class="btn alt" href="#games">See our games</a>
@@ -147,80 +158,85 @@
     <h2>Two games, one trail.</h2>
 
     <article class="game" id="baghchal">
-      <div class="art"><img src="baghchal/banner.jpg" alt="Baghchal: Tigers and Goats" width="1024" height="500"></div>
+      <div class="visual">
+        <img class="banner" src="baghchal/banner-2x.jpg" width="2048" height="1000" alt="Baghchal: Tigers and Goats">
+        <p class="shots-label">Baghchal screenshots</p>
+        <div class="shots" aria-label="Baghchal screenshots">
+          <img src="baghchal/shots/01.jpg" alt="Tigers and goats on the Baghchal board" loading="lazy">
+          <img src="baghchal/shots/02.jpg" alt="Choose your side and difficulty" loading="lazy">
+          <img src="baghchal/shots/03.jpg" alt="Four boards inspired by Nepal" loading="lazy">
+          <img src="baghchal/shots/04.jpg" alt="The home screen" loading="lazy">
+          <img src="baghchal/shots/05.jpg" alt="Challenge a friend on one screen" loading="lazy">
+          <img src="baghchal/shots/06.jpg" alt="Choose your rules" loading="lazy">
+          <img src="baghchal/shots/07.jpg" alt="A guided tutorial" loading="lazy">
+        </div>
+      </div>
       <div class="info">
-        <div class="main">
         <div class="head">
-          <img src="baghchal/icon.png" alt="" width="64" height="64">
+          <img src="baghchal/icon.png" alt="" width="68" height="68">
           <h3>Baghchal: Tigers and Goats</h3>
         </div>
         <ul class="chips"><li>Strategy</li><li>Offline</li><li>Free</li></ul>
         <p>The classic strategy game of Nepal. Four tigers hunt twenty goats on a 5x5 board: tigers win by capturing, goats win by trapping every tiger.</p>
-        </div>
-        <div class="side"><ul class="feat">
+        <ul class="feat">
           <li>Play as the tiger or the goats, four AI levels</li>
           <li>Two players on one screen, with timers</li>
           <li>Five rule modes and four Nepali boards</li>
           <li>A guided tutorial for new players</li>
-        </ul></div>
+        </ul>
         <div class="links">
           <a class="btn" href="https://ukaligames.itch.io/baghchal">Play in your browser</a>
-          <span class="tag">Google Play: coming soon</span>
+          <span class="soon">Google Play: coming soon</span>
           <a class="small" href="baghchal/privacy/">Privacy policy</a>
         </div>
       </div>
     </article>
-    <div class="shots" aria-label="Baghchal screenshots">
-      <img src="baghchal/shots/01.jpg" alt="Tigers and goats on the Baghchal board" loading="lazy">
-      <img src="baghchal/shots/02.jpg" alt="Choose your side and difficulty" loading="lazy">
-      <img src="baghchal/shots/03.jpg" alt="Four boards inspired by Nepal" loading="lazy">
-      <img src="baghchal/shots/04.jpg" alt="The home screen" loading="lazy">
-      <img src="baghchal/shots/05.jpg" alt="Challenge a friend on one screen" loading="lazy">
-      <img src="baghchal/shots/06.jpg" alt="Choose your rules" loading="lazy">
-      <img src="baghchal/shots/07.jpg" alt="A guided tutorial" loading="lazy">
-    </div>
 
-    <article class="game" id="himal-blocks">
-      <div class="art"><img src="himal-blocks/banner.jpg" alt="Himal Blocks: Trek the Himalayas" width="1024" height="500"></div>
+    <article class="game flip" id="himal-blocks">
+      <div class="visual">
+        <img class="banner" src="himal-blocks/banner-2x.jpg" width="2048" height="1000" alt="Himal Blocks: Trek the Himalayas">
+        <p class="shots-label">Himal Blocks screenshots</p>
+        <div class="shots" aria-label="Himal Blocks screenshots">
+          <img src="himal-blocks/shots/01.jpg" alt="Trek map along the Annapurna Circuit" loading="lazy">
+          <img src="himal-blocks/shots/02.jpg" alt="Clearing lines and melting ice" loading="lazy">
+          <img src="himal-blocks/shots/03.jpg" alt="Collecting a stamp after a level" loading="lazy">
+          <img src="himal-blocks/shots/04.jpg" alt="The trek permit with real places and heights" loading="lazy">
+          <img src="himal-blocks/shots/05.jpg" alt="Climbing higher to Tilicho Lake" loading="lazy">
+          <img src="himal-blocks/shots/06.jpg" alt="Classic mode" loading="lazy">
+          <img src="himal-blocks/shots/07.jpg" alt="Block styles to unlock" loading="lazy">
+          <img src="himal-blocks/shots/08.jpg" alt="Daily goals and streaks" loading="lazy">
+        </div>
+      </div>
       <div class="info">
-        <div class="main">
         <div class="head">
-          <img src="himal-blocks/icon.png" alt="" width="64" height="64">
+          <img src="himal-blocks/icon.png" alt="" width="68" height="68">
           <h3>Himal Blocks</h3>
         </div>
         <ul class="chips"><li>Puzzle</li><li>Relaxing</li><li>Trek mode</li></ul>
         <p>A block puzzle that climbs a Himalayan trek. Fill rows and columns to clear them, and collect a stamp on your trek permit at every stop along the real trail.</p>
-        </div>
-        <div class="side"><ul class="feat">
+        <ul class="feat">
           <li>Real places and heights, starting with the Annapurna Circuit</li>
           <li>Ice, stones and more to clear along the way</li>
           <li>Classic mode: endless, no timer</li>
           <li>Daily goals, streaks and block styles</li>
-        </ul></div>
+        </ul>
         <div class="links">
-          <span class="tag">Google Play: coming soon</span>
+          <span class="soon">Google Play: coming soon</span>
           <a class="btn alt" href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">Join the early testers</a>
           <a class="small" href="himal-blocks/privacy/">Privacy policy</a>
         </div>
       </div>
     </article>
-    <div class="shots" aria-label="Himal Blocks screenshots">
-      <img src="himal-blocks/shots/01.jpg" alt="Trek map along the Annapurna Circuit" loading="lazy">
-      <img src="himal-blocks/shots/02.jpg" alt="Clearing lines and melting ice" loading="lazy">
-      <img src="himal-blocks/shots/03.jpg" alt="Collecting a stamp after a level" loading="lazy">
-      <img src="himal-blocks/shots/04.jpg" alt="The trek permit with real places and heights" loading="lazy">
-      <img src="himal-blocks/shots/05.jpg" alt="Climbing higher to Tilicho Lake" loading="lazy">
-      <img src="himal-blocks/shots/06.jpg" alt="Classic mode" loading="lazy">
-      <img src="himal-blocks/shots/07.jpg" alt="Block styles to unlock" loading="lazy">
-      <img src="himal-blocks/shots/08.jpg" alt="Daily goals and streaks" loading="lazy">
-    </div>
   </section>
 
   <section id="about">
     <p class="kicker">About</p>
     <div class="about">
       <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/><polygon points="50,22 76,68 24,68" fill="#F8FAFC"/><polygon points="50,22 58,36 42,36" fill="#EF4444"/><path d="M33 64 L58 52 L40 44 L52 36" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p><strong>Ukali</strong> means "uphill" in Nepali. <span>We are a small studio in Nepal making games that are easy to pick up, kind to your time and rooted in the place we come from. No pressure, just a good next move.</span></p>
+      <div>
+        <p><strong>Ukali</strong> means "uphill" in Nepali. <span>We are a small studio in Nepal making games that are easy to pick up, kind to your time and rooted in the place we come from. No pressure, just a good next move.</span></p>
+        <span class="more">Questions, ideas or want to test a game early? <a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a></span>
+      </div>
     </div>
   </section>
 
@@ -229,7 +245,6 @@
     <ul class="news">
       <li><span class="d">December 2026</span><div><b>Baghchal is on its way to Google Play.</b> It is in closed testing now, and you can already play it free in your browser on <a href="https://ukaligames.itch.io/baghchal">itch.io</a>.</div></li>
       <li><span class="d">December 2026</span><div><b>Himal Blocks is heading to Google Play.</b> Closed testing starts soon. Want a spot? Email <a href="mailto:ukalistudio@gmail.com?subject=Himal%20Blocks%20tester">ukalistudio@gmail.com</a>.</div></li>
-      <li><span class="d">December 2026</span><div><b>A new look for Himal Blocks.</b> A golden summit piece and prayer flags on a dawn sky.</div></li>
     </ul>
   </section>
 </main>
@@ -237,8 +252,27 @@
 <footer>
   <div class="wrap">
     <img src="assets/ukali-hex-logo.png" alt="Ukali Games" width="1499" height="374">
-    <p>&copy; 2026 Ukali Games &middot; <a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a></p>
+    <div class="cols">
+      <div><h4>Games</h4><ul><li><a href="#baghchal">Baghchal</a></li><li><a href="#himal-blocks">Himal Blocks</a></li><li><a href="https://ukaligames.itch.io/baghchal">Baghchal on itch.io</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="baghchal/privacy/">Baghchal privacy</a></li><li><a href="himal-blocks/privacy/">Himal Blocks privacy</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:ukalistudio@gmail.com">ukalistudio@gmail.com</a></li></ul></div>
+    </div>
+    <p class="copy">&copy; 2026 Ukali Games. Made in Nepal.</p>
   </div>
 </footer>
+
+<dialog id="lb" aria-label="Screenshot"><button type="button" aria-label="Close">&times;</button><img alt=""></dialog>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = lb.querySelector('img');
+  document.querySelectorAll('.shots img').forEach(function (s) {
+    s.tabIndex = 0;
+    function open() { img.src = s.src; img.alt = s.alt; lb.showModal(); }
+    s.addEventListener('click', open);
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  lb.addEventListener('click', function (e) { if (e.target !== img) lb.close(); });
+})();
+</script>
 </body>
 </html>
